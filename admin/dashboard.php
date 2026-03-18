@@ -3,7 +3,10 @@ $pageTitle = "Admin Dashboard";
 require_once '../includes/config.php';
 require_once '../includes/functions.php';
 
-if (!isAdmin()) redirect('../login.php');
+if (!isAdmin()) {
+    header("Location: " . BASE_URL . "/login.php");
+    exit();
+}
 
 // Fetch summary stats
 $total_users = $conn->query("SELECT COUNT(*) as count FROM users WHERE role = 'user'")->fetch_assoc()['count'];

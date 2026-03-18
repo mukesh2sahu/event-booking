@@ -3,7 +3,10 @@ $pageTitle = "Manage Events";
 require_once '../includes/config.php';
 require_once '../includes/functions.php';
 
-if (!isAdmin()) redirect('../login.php');
+if (!isAdmin()) {
+    header("Location: " . BASE_URL . "/login.php");
+    exit();
+}
 
 $message = '';
 
@@ -76,8 +79,8 @@ require_once '../includes/header.php';
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div class="form-group">
-                        <label class="form-label">Price ($)</label>
-                        <input type="number" step="0.01" name="price" class="form-control" placeholder="49.99" required>
+                        <label class="form-label">Price (₹)</label>
+                        <input type="number" step="0.01" name="price" class="form-control" placeholder="499" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Max Seats</label>

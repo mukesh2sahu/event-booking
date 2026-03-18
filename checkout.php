@@ -74,7 +74,7 @@ require_once 'includes/header.php';
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: var(--text-muted);">Booking Fee</span>
-                    <span>$0.00</span>
+                    <span>₹0.00</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.25rem; border-top: 1px solid var(--glass-border); margin-top: 0.5rem; padding-top: 0.5rem;">
                     <span>Total</span>

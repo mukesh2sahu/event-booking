@@ -1,4 +1,8 @@
 <?php
+// Error reporting
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 // Session initialization (Must be first)
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

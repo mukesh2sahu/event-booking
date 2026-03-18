@@ -3,7 +3,10 @@ $pageTitle = "Manage All Bookings";
 require_once '../includes/config.php';
 require_once '../includes/functions.php';
 
-if (!isAdmin()) redirect('../login.php');
+if (!isAdmin()) {
+    header("Location: " . BASE_URL . "/login.php");
+    exit();
+}
 
 $message = '';
 
